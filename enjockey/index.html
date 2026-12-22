@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnJockey - 公式サイト | Atelier Ocari</title>
+  <meta name="description" content="完歩ジャストムチで馬群を突き抜けろ！手綱さばきと進路取りが勝敗を分ける本格3Dジョッキーアクション『EnJockey（エンジョッキー）』公式サイト。最大18人のリアルタイム重賞対戦＆栄光の賞金王を目指せ！">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EnJockey - 公式サイト | Atelier Ocari">
+  <meta property="og:description" content="完歩ジャストムチで馬群を突き抜けろ！手綱さばきと進路取りが勝敗を分ける本格3Dジョッキーアクション。最大18人のリアルタイム重賞対戦＆栄光の賞金王を目指せ！">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* EnJockey テーマカラー（ターフエメラルド × ゴールド） */
+    :root {
+      --enjockey-emerald: #10b981;
+      --enjockey-emerald-light: #34d399;
+      --enjockey-emerald-glow: rgba(16, 185, 129, 0.22);
+      --enjockey-emerald-border: rgba(16, 185, 129, 0.35);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(226, 184, 92, 0.08) 0%, transparent 45%),
+        var(--bg-primary);
+    }
+
+    .app-hero {
+      padding: 140px 0 64px;
+      text-align: center;
+    }
+
+    .app-icon-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .app-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px var(--enjockey-emerald-glow);
+      display: block;
+    }
+
+    .app-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--enjockey-emerald-light);
+      background: var(--enjockey-emerald-glow);
+      border: 1px solid var(--enjockey-emerald-border);
+      margin-bottom: 20px;
+    }
+
+    .app-title {
+      font-family: var(--font-sans);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--enjockey-emerald-light) 55%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .app-title-kana {
+      font-size: 15px;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      margin-bottom: 20px;
+    }
+
+    .app-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    /* ダウンロードセクション */
+    .download-buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .store-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 230px;
+    }
+
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: var(--border-radius-sm);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-store svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn-store-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .btn-store-text .sub {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.78;
+    }
+
+    .btn-googleplay {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.08));
+      color: var(--text-primary);
+      border-color: var(--enjockey-emerald-border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-googleplay:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(16, 185, 129, 0.16));
+      border-color: var(--enjockey-emerald-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-appstore-disabled {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border-color: var(--border-color);
+      border-style: dashed;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .qr-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      transition: var(--transition-smooth);
+    }
+
+    .qr-box:hover {
+      border-color: var(--enjockey-emerald-border);
+    }
+
+    .qr-box img {
+      width: 120px;
+      height: 120px;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 6px;
+      display: block;
+    }
+
+    .qr-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .ios-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* 特徴グリッド */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 40px 0 64px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 32px 24px;
+      text-align: left;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--enjockey-emerald), var(--accent-gold));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--enjockey-emerald-border);
+      transform: translateY(-4px);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--enjockey-emerald-glow);
+      border: 1px solid var(--enjockey-emerald-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* アプリ情報・推奨動作環境カード */
+    .info-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 36px;
+      margin-bottom: 32px;
+    }
+
+    .info-card h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 14px 24px;
+      font-size: 15px;
+    }
+
+    .spec-list dt {
+      color: var(--enjockey-emerald-light);
+      font-weight: 600;
+    }
+
+    .spec-list dd {
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* サポート・お問い合わせカード */
+    .support-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      padding: 36px;
+      margin-bottom: 70px;
+    }
+
+    .support-card h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .support-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .contact-email-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      font-family: monospace;
+      font-size: 15px;
+      color: var(--accent-gold);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .contact-email-box:hover {
+      border-color: var(--border-hover);
+      background-color: rgba(226, 184, 92, 0.08);
+    }
+
+    .links-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .links-list li a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-size: 15px;
+      transition: var(--transition-smooth);
+    }
+
+    .links-list li a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      .app-title {
+        font-size: 34px;
+      }
+      .app-subtitle {
+        font-size: 16px;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .spec-list {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .spec-list dt {
+        margin-top: 10px;
+      }
+      .app-hero {
+        padding: 110px 0 48px;
+      }
+      .desktop-only {
+        display: none !important;
+      }
+      .store-group {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="../index.html" class="logo-link">
+        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .logo-text { font-family: "Cormorant Garamond", serif; font-size: 36px; text-anchor: middle; fill: currentColor; }
+            .logo-subtext { font-family: "Outfit", sans-serif; font-size: 11px; text-anchor: middle; fill: currentColor; opacity: 0.6; letter-spacing: 0.3em; text-transform: uppercase; }
+          </style>
+          <g transform="translate(25, 20)">
+            <path d="M 40,165 C 30,158 32,143 50,137 C 95,122 175,85 220,53 C 230,46 242,42 248,46 C 255,50 263,70 285,108 C 300,132 335,145 335,168 C 335,190 295,200 255,200 C 180,200 85,185 40,165 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="245" cy="77" r="12" fill="none" stroke="currentColor" stroke-width="6" />
+            <circle cx="285" cy="158" r="18" fill="none" stroke="currentColor" stroke-width="6" />
+          </g>
+          <text x="200" y="270" class="logo-text">atelier ocari</text>
+          <text x="204" y="300" class="logo-subtext">DESIGN STUDIO</text>
+        </svg>
+        <span>Atelier Ocari</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#products">Products</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="app-hero">
+      <div class="container">
+        <div class="app-icon-wrap">
+          <img src="assets/icon.png" alt="EnJockey アプリアイコン" class="app-icon">
+        </div>
+        <span class="app-badge">3D Jockey Action / Real-Time PvP</span>
+        <h1 class="app-title">EnJockey</h1>
+        <p class="app-title-kana">エンジョッキー</p>
+        <p class="app-subtitle">
+          完歩ジャストムチで馬群を突き抜けろ！<br>
+          手綱さばきと進路取りが勝敗を分ける本格3Dジョッキーアクション。<br>
+          最大18人のリアルタイム重賞対戦＆栄光の賞金王を目指せ！
+        </p>
+
+        <!-- Download Buttons -->
+        <div class="download-buttons">
+          <!-- Google Play (Android) -->
+          <div class="store-group">
+            <a href="https://play.google.com/store/apps/details?id=com.atelierocari.enjockey" class="btn-store btn-googleplay" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24">
+                <path d="M3.609 1.814L13.793 12 3.61 22.186a2.373 2.373 0 0 1-.61-.954V2.768c.16-.364.382-.693.609-.954zm11.24 11.24l2.454 2.455-12.79 7.37 10.336-9.825zm2.455-2.454l-2.455 2.454L4.513 3.23l12.79 7.37zM18.824 12l-1.994-1.15 2.265-2.265c.57.57.905 1.348.905 2.193 0 .845-.335 1.623-.905 2.193L18.824 12z"/>
+              </svg>
+              <div class="btn-store-text">
+                <span class="sub">GET IT ON</span>
+                <span>Google Play</span>
+              </div>
+            </a>
+            <div class="qr-box desktop-only">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.atelierocari.enjockey" alt="Google Play QRコード">
+              <span class="qr-label">📱 Androidで読み取る</span>
+            </div>
+          </div>
+
+          <!-- App Store (iOS) — 後日公開予定：URL確定時にリンクとQRコードへ差し替え -->
+          <div class="store-group">
+            <span class="btn-store btn-appstore-disabled" aria-disabled="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.64 1.36-.58.67-.99 1.74-.86 2.76 1.01.08 2.04-.52 2.57-1.27z"/>
+              </svg>
+              <div class="btn-store-text">
+                <span class="sub">Coming Soon</span>
+                <span>iOS版 準備中</span>
+              </div>
+            </span>
+            <span class="ios-note">App Store URLは公開後に掲載します</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+      <h2 class="section-title">Game <span>Features</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏇</div>
+          <h3>腕前が直結するジョッキーアクション</h3>
+          <p>
+            ゲージ中央に合わせて打つ「完歩ジャストムチ（最大6回）」、掛かりを鎮めてスタミナを温存する「抑え / 手綱」、内外の進路取り、「追う（しごき）」を自分の指先で操作。臨場感あふれる騎手視点と俯瞰視点をワンタップで切り替え可能です。
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>最大18人のリアルタイムオンライン対戦</h3>
+          <p>
+            最大18頭・8枠制のランク重賞戦で賞金1.5倍〜最大2.75倍とレート獲得に挑戦！空きゲートはNPC騎手が自動で補充されるため即マッチング。8種類の定型スタンプチャットで安全に交流でき、レートを気にせず走れるフリー対戦も搭載しています。
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>年間賞金王を目指すキャリアモード</h3>
+          <p>
+            多彩なレースの騎乗オファーを受け、年間獲得賞金ランキングの頂点へ。「ハヤブサテンペスト」「クロノファントム」など個性豊かなライバル馬AIとの名勝負や、「道中の消耗」「掛かり」「進路詰まり」を具体的に示すレース後フィードバックで確実に上達できます。
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👕</div>
+          <h3>3Dロビー＆試着プレビュー付きショップ</h3>
+          <p>
+            ホーム画面の中央で待機する自分の3D騎手を、スワイプやボタンで360度ぐるりと鑑賞可能。ショップでは購入前に勝負服やギアを3D騎手に反映して見栄えを確認できる試着プレビュー機能を備えています。
+          </p>
+        </div>
+      </div>
+
+      <!-- App Info Card -->
+      <div class="info-card">
+        <h2>アプリ情報・推奨動作環境</h2>
+        <dl class="spec-list">
+          <dt>ジャンル</dt>
+          <dd>3Dジョッキーアクション / リアルタイム対戦競馬ゲーム</dd>
+          <dt>対応OS</dt>
+          <dd>Android 8.0 以上（64bit / arm64 対応端末） / iOS（近日公開予定）</dd>
+          <dt>価格</dt>
+          <dd>基本プレイ無料（バナー広告・リワード広告・空間内広告あり）</dd>
+          <dt>通信環境</dt>
+          <dd>オンライン対戦およびデータ通信のため、安定したインターネット接続環境が必要です。</dd>
+          <dt>ご注意事項</dt>
+          <dd>アプリ内に登場する馬名・騎手名・レース名・キャラクターはすべて架空のものです。</dd>
+        </dl>
+      </div>
+
+      <!-- Support & Contact Card -->
+      <div class="support-card">
+        <h2>サポート・お問い合わせ</h2>
+        <p>「EnJockey」をご利用いただき誠にありがとうございます。アプリの不具合報告、ご要望、ご質問等がございましたら、下記窓口までお気軽にお問い合わせください。</p>
+        <a href="mailto:atelierocari@gmail.com" class="contact-email-box">
+          ✉️ atelierocari@gmail.com
+        </a>
+        <ul class="links-list">
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../index.html">Atelier Ocari トップページ</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-copyright">
+        &copy; 2026 <span>Atelier Ocari</span>. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
